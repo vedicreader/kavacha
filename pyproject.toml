@@ -23,7 +23,7 @@ window = ["pywebview>=5.3",
           "pythonnet>=3.0.3; sys_platform == 'win32'"]
 icons = ['pillow>=10.0']
 macapp = ["kavacha[window,icons]", "py2app>=0.28.8; sys_platform == 'darwin'"]
-dev = ['pytest>=8.0.0', 'nbdev>=2.4.6', 'pillow>=10.0']
+dev = ['pytest>=8.0.0', 'fastship>=0.1.56', 'pillow>=10.0', 'setuptools']
 windows = ["kavacha[window,icons]", "py2exe>=0.14.2; sys_platform == 'win32'"]
 
 [project.urls]
@@ -33,13 +33,9 @@ Documentation = "https://vedicreader.github.io/kavacha"
 [project.scripts]
 kavacha = "kavacha.thin:cli"
 
-[project.entry-points.nbdev]
+
+[project.entry-points.fastship]
 kavacha = "kavacha._modidx:d"
-
-[tool.nbdev]
-doc_host = "https://vedicreader.github.io"
-doc_baseurl = "/kavacha"
-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
@@ -53,5 +49,17 @@ include = ["/kavacha", "/README.md", "/pyproject.toml"]
 [tool.hatch.version]
 path = "kavacha/__init__.py"
 # CI and the docs build install `.[dev]`; the group points at the extra so `uv sync` keeps working.
+
+[tool.fastship]
+ship-path = "nbs"
+doc-host = "https://vedicreader.github.io"
+doc-baseurl = "/kavacha"
+math = "dollars"
+title = "kavacha"
+site-url = "https://vedicreader.github.io/kavacha"
+description = "run and package web apps as native desktop applications"
+open-graph = true
+twitter-card = true
+toc = true
 [dependency-groups]
 dev = ["kavacha[dev]"]
